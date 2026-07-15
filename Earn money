@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tap to Earn Game</title>
+    <style>
+        body { text-align: center; font-family: Arial, sans-serif; background: #1a1a1a; color: white; margin-top: 100px; }
+        #coin { width: 150px; height: 150px; background: gold; border-radius: 50%; margin: 20px auto; display: flex; align-items: center; justify-content: center; font-size: 40px; cursor: pointer; user-select: none; }
+    </style>
+</head>
+<body>
+    <h1>Tap to Earn</h1>
+    <div id="balance">Coins: 0</div>
+    <div id="coin">🪙</div>
+
+    <script>
+        let count = 0;
+        const coin = document.getElementById('coin');
+        const balance = document.getElementById('balance');
+
+        coin.addEventListener('click', () => {
+            count++;
+            balance.innerText = `Coins: ${count}`;
+            // እዚህ ላይ ነጥቡን ወደ Backend የሚልክ የ API ጥሪ (fetch) ይጨመራል
+        });
+    </script>
+</body>
+</html>
